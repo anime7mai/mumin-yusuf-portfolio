@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mümin Yusuf | Ultra Portfolio</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+
+    <button class="btn" onclick="toggleMode()">🌙</button>
+
+    <div class="lang">
+        <button onclick="setLang('en')">EN</button>
+        <button onclick="setLang('tr')">TR</button>
+        <button onclick="setLang('ar')">AR</button>
+    </div>
+
+    <a class="btn" href="https://www.instagram.com/momin.ll" target="_blank">IG</a>
+
+</div>
+
+<!-- HERO -->
+<div class="container">
+
+    <img src="profile.jpg" class="profile">
+
+    <h1 id="name">Mümin Yusuf</h1>
+
+    <p class="role" id="role">Computer Engineering Student</p>
+
+    <!-- ABOUT -->
+    <div class="card">
+        <h2 id="aboutTitle">About Me</h2>
+        <p id="aboutText">
+            I am a Computer Engineering student at İstanbul Topkapı University passionate about software development, AI, and modern technologies.
+        </p>
+    </div>
+
+    <!-- INFO -->
+    <div class="info">
+        <p>📞 +90 535 372 51 39</p>
+        <p>📧 muminbinyusuf@gmail.com</p>
+    </div>
+
+     <!-- LANGUAGES -->
+    <div class="card">
+        <h2 id="langTitle">Languages</h2>
+
+        <div class="skill"><span>Arabic</span><div class="bar"><div data-width="100%"></div></div></div>
+        <div class="skill"><span>English</span><div class="bar"><div data-width="85%"></div></div></div>
+        <div class="skill"><span>Turkish</span><div class="bar"><div data-width="85%"></div></div></div>
+    </div>
+
+    <!-- SKILLS -->
+    <div class="card">
+        <h2 id="skillsTitle">Skills</h2>
+
+        <div class="skill"><span>HTML</span><div class="bar"><div data-width="90%"></div></div></div>
+        <div class="skill"><span>C</span><div class="bar"><div data-width="90%"></div></div></div>
+        <div class="skill"><span>C++</span><div class="bar"><div data-width="80%"></div></div></div>
+        <div class="skill"><span>CSS</span><div class="bar"><div data-width="80%"></div></div></div>
+    </div>
+
+   
+    <!-- PROJECTS -->
+    <div class="card">
+        <h2 id="projTitle">Projects</h2>
+
+        <div class="projects">
+          
+            <div class="project">
+                <h3>🚧Coming Soon</h3>
+                <p>More projects will be added soon.</p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- CV -->
+    <div class="cv">
+        <button>Download CV (Soon)</button>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer" id="footer">
+        COMING SOON...
+        <span>Next generation updates are coming</span>
+    </div>
+
+</div>
+
+<script>
+function toggleMode(){
+    document.body.classList.toggle("dark");
+}
+
+function setLang(lang){
+    if(lang==="en"){ 
+  document.getElementById("role").innerText="Computer Engineering Student";
+        document.getElementById("aboutText").innerText =
+    "I am a Computer Engineering student at İstanbul Topkapı University. I am passionate about software development, problem solving, and modern technologies such as AI and web development.";
+        document.getElementById("skillsTitle").innerText="Skills";
+        document.getElementById("langTitle").innerText="Languages";
+        document.getElementById("projTitle").innerText="Projects";
+        document.getElementById("footer").innerText="COMING SOON...";
+    }
+
+    if(lang==="tr"){
+        document.getElementById("role").innerText="Bilgisayar Mühendisliği Öğrencisi";
+        document.getElementById("aboutText").innerText =
+    "İstanbul Topkapı Üniversitesi'nde Bilgisayar Mühendisliği öğrencisiyim. Yazılım geliştirme, problem çözme ve yapay zeka ile web teknolojilerine büyük ilgi duyuyorum.";
+        document.getElementById("skillsTitle").innerText="Yetenekler";
+        document.getElementById("langTitle").innerText="Diller";
+        document.getElementById("projTitle").innerText="Projeler";
+        document.getElementById("footer").innerText="YAKINDA...";
+    }
+
+    if(lang==="ar"){
+        document.getElementById("role").innerText="طالب هندسة حاسوب";
+       document.getElementById("aboutText").innerText =
+    "أنا طالب هندسة حاسوب في جامعة إسطنبول توبكابي. لدي شغف بتطوير البرمجيات وحل المشكلات والتقنيات الحديثة مثل الذكاء الاصطناعي وتطوير الويب.";
+        document.getElementById("skillsTitle").innerText="المهارات";
+        document.getElementById("langTitle").innerText="اللغات";
+        document.getElementById("projTitle").innerText="المشاريع";
+        document.getElementById("footer").innerText="قريباً...";
+    }
+}
+/* ===== SAVE MODE (Dark / Light) ===== */
+function toggleMode(){
+    document.body.classList.toggle("dark");
+
+    if(document.body.classList.contains("dark")){
+        localStorage.setItem("mode","dark");
+    } else {
+        localStorage.setItem("mode","light");
+    }
+}
+
+/* ===== LOAD MODE ===== */
+window.onload = function(){
+    if(localStorage.getItem("mode")==="dark"){
+        document.body.classList.add("dark");
+    }
+
+    setLang(localStorage.getItem("lang") || "en");
+}
+
+/* ===== SAVE LANGUAGE ===== */
+function setLang(lang){
+
+    localStorage.setItem("lang", lang);
+
+    let aboutText = "";
+
+    if(lang==="en"){
+        aboutText = "I am a Computer Engineering student at İstanbul Topkapı University. I am passionate about software development, problem solving, and modern technologies such as AI and web development.";
+        document.getElementById("role").innerText="Computer Engineering Student";
+    }
+
+    if(lang==="tr"){
+        aboutText = "İstanbul Topkapı Üniversitesi'nde Bilgisayar Mühendisliği öğrencisiyim. Yazılım geliştirme, problem çözme ve yapay zeka ile web teknolojilerine büyük ilgi duyuyorum.";
+        document.getElementById("role").innerText="Bilgisayar Mühendisliği Öğrencisi";
+    }
+
+    if(lang==="ar"){
+        aboutText = "أنا طالب هندسة حاسوب في جامعة إسطنبول توبكابي. لدي شغف بتطوير البرمجيات وحل المشكلات والتقنيات الحديثة مثل الذكاء الاصطناعي وتطوير الويب.";
+        document.getElementById("role").innerText="طالب هندسة حاسوب";
+    }
+
+    typeWriter("aboutText", aboutText);
+}
+
+/* =========================
+   MODE SYSTEM (SAVE)
+========================= */
+function toggleMode(){
+    document.body.classList.toggle("dark");
+
+    localStorage.setItem(
+        "mode",
+        document.body.classList.contains("dark") ? "dark" : "light"
+    );
+}
+
+/* =========================
+   LOAD SETTINGS
+========================= */
+window.onload = function(){
+
+    // load dark mode
+    if(localStorage.getItem("mode")==="dark"){
+        document.body.classList.add("dark");
+    }
+
+    // load language
+    setLang(localStorage.getItem("lang") || "en");
+}
+
+/* =========================
+   LANGUAGE SYSTEM
+========================= */
+function setLang(lang){
+
+    localStorage.setItem("lang", lang);
+
+    let text = "";
+    let role = document.getElementById("role");
+
+    if(lang==="en"){
+        role.innerText="Computer Engineering Student";
+        text="I am a Computer Engineering student at İstanbul Topkapı University. I am passionate about software development, AI, problem solving, and modern web technologies.";
+    }
+
+    if(lang==="tr"){
+        role.innerText="Bilgisayar Mühendisliği Öğrencisi";
+        text="İstanbul Topkapı Üniversitesi'nde Bilgisayar Mühendisliği öğrencisiyim. Yazılım geliştirme, yapay zeka ve problem çözme konularına ilgi duyuyorum.";
+    }
+
+    if(lang==="ar"){
+        role.innerText="طالب هندسة حاسوب";
+        text="أنا طالب هندسة حاسوب في جامعة إسطنبول توبكابي. لدي شغف بتطوير البرمجيات والذكاء الاصطناعي وحل المشكلات.";
+    }
+
+    typeWriter("aboutText", text);
+}
+
+/* =========================
+   TYPEWRITER EFFECT
+========================= */
+function typeWriter(id, text){
+    let i = 0;
+    let el = document.getElementById(id);
+    el.innerHTML = "";
+
+    let speed = 18;
+
+    let interval = setInterval(()=>{
+        el.innerHTML += text.charAt(i);
+        i++;
+        if(i >= text.length){
+            clearInterval(interval);
+        }
+    }, speed);
+}
+
+/* =========================
+   SMOOTH SCROLL (UX)
+========================= */
+document.querySelectorAll("a").forEach(a=>{
+    a.addEventListener("click", e=>{
+        if(a.hash){
+            e.preventDefault();
+            document.querySelector(a.hash).scrollIntoView({
+                behavior:"smooth"
+            });
+        }
+    });
+});
+/* ===== ANIMATE SKILLS ON LOAD ===== */
+window.addEventListener("load",()=>{
+    document.querySelectorAll(".bar div").forEach(bar=>{
+        let w = bar.getAttribute("data-width");
+        setTimeout(()=>{
+            bar.style.width = w;
+        },300);
+    });
+});
+</script>
+
+</body>
+</html>
